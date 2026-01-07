@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab Test Example</title>
+
+  <style>
+    :root{
+      --brand:#0d6efd;
+      --brand-dark:#0a58ca;
+      --bg:#f3f6fb;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:linear-gradient(180deg,#eaf1ff 0,#f7f9ff 220px),var(--bg);
+    }
+    .container{
+      max-width:980px;
+      margin:40px auto;
+      padding:0 16px 48px;
+    }
+
+    /* Title */
+    h1{
+      text-align:center;
+      margin:12px 0 18px;
+      font-weight:800;
+      letter-spacing:.3px;
+      color:#31446b;
+    }
+
+    /* Routine table */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      box-shadow:0 8px 24px rgba(16,24,40,.08);
+      overflow:hidden;
+    }
+    .table-wrap{overflow:auto}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:660px;
+    }
+    caption{
+      caption-side:top;
+      padding:14px 18px;
+      font-weight:700;
+      color:#27457a;
+      background:linear-gradient(90deg,#1e40af,#2563eb);
+      color:#fff;
+    }
+    thead th{
+      background:#1e3a8a;
+      color:#eaf2ff;
+      text-align:center;
+      padding:12px 10px;
+      font-weight:700;
+      border:1px solid #153072;
+    }
+    tbody td{
+      padding:10px 12px;
+      border:1px solid #d1d5db;
+      text-align:center;
+    }
+    tbody tr:nth-child(odd){background:#f8fafc}
+
+    /* Form */
+    .form{
+      margin-top:28px;
+      padding:20px;
+    }
+    .form h2{
+      margin:0 0 16px;
+      font-size:20px;
+      color:#27457a;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:14px;
+    }
+    .col-6{grid-column:span 6}
+    .col-12{grid-column:span 12}
+    @media (max-width:720px){
+      .col-6{grid-column:span 12}
+    }
+    label{
+      display:block;
+      font-size:14px;
+      color:var(--muted);
+      margin:0 0 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:#fff;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:96px; resize:vertical}
+    .radio-row{
+      display:flex; gap:18px; align-items:center;
+      padding:10px 0 2px;
+    }
+    .actions{
+      display:flex; gap:12px; justify-content:flex-end; margin-top:14px;
+    }
+    button{
+      appearance:none;
+      border:0;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn-primary{background:var(--brand); color:#fff}
+    .btn-primary:hover{background:var(--brand-dark)}
+    .btn-reset{background:#eef2ff}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Class Routine -->
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <caption>Class Routine</caption>
+          <thead>
+            <tr>
+              <th style="text-align:left">Day</th>
+              <th>8–10 AM</th>
+              <th>10–11 AM</th>
+              <th>11–1 PM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:left">Sunday</td>
+              <td>C Programming</td>
+              <td>DS</td>
+              <td>DBMS</td>
+            </tr>
+            <tr>
+              <td style="text-align:left">Tuesday</td>
+              <td>Cal</td>
+              <td>Numerical</td>
+              <td>CSE</td>
+            </tr>
+            <tr>
+              <td style="text-align:left">Thursday</td>
+              <td>ML</td>
+              <td>NS</td>
+              <td>EDI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Registration Form -->
+      <form class="form" action="#" method="post">
+        <h2>Registration Form</h2>
+        <div class="grid">
+          <div class="col-6">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="col-6">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" required />
+          </div>
+          <div class="col-6">
+            <label for="phone">Contact No</label>
+            <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="col-6">
+            <label for="dept">Department</label>
+            <select id="dept" name="dept">
+              <option value="">Select department</option>
+              <option>CSE</option>
+              <option>EEE</option>
+              <option>BBA</option>
+              <option>ENG</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label>Gender</label>
+            <div class="radio-row">
+              <label><input type="radio" name="gender" value="Male" /> Male</label>
+              <label><input type="radio" name="gender" value="Female" /> Female</label>
+              <label><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="House, Road, City"></textarea>
+          </div>
+
+          <div class="col-12 actions">
+            <button type="reset" class="btn-reset">Clear</button>
+            <button type="submit" class="btn-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
